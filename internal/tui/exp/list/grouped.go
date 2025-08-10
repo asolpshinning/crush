@@ -4,9 +4,9 @@ import (
 	"slices"
 
 	tea "github.com/charmbracelet/bubbletea/v2"
-	"github.com/charmbracelet/crush/internal/csync"
-	"github.com/charmbracelet/crush/internal/tui/components/core/layout"
-	"github.com/charmbracelet/crush/internal/tui/util"
+	"sage/internal/csync"
+	"sage/internal/tui/components/core/layout"
+	"sage/internal/tui/util"
 )
 
 type Group[T Item] struct {

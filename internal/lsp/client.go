@@ -15,9 +15,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/log"
-	"github.com/charmbracelet/crush/internal/lsp/protocol"
+	"sage/internal/config"
+	"sage/internal/log"
+	"sage/internal/lsp/protocol"
 )
 
 type Client struct {

@@ -8,8 +8,8 @@ import (
 	"slices"
 	"sync"
 
-	"github.com/charmbracelet/crush/internal/csync"
-	"github.com/charmbracelet/crush/internal/pubsub"
+	"sage/internal/csync"
+	"sage/internal/pubsub"
 	"github.com/google/uuid"
 )
 

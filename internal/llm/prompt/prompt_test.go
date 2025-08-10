@@ -98,12 +98,12 @@ func TestProcessContextPaths(t *testing.T) {
 	// Test with tilde expansion (if we can create a file in home directory)
 	tmpDir = t.TempDir()
 	setHomeEnv(t, tmpDir)
-	homeTestFile := filepath.Join(tmpDir, "crush_test_file.txt")
+	homeTestFile := filepath.Join(tmpDir, "sage_test_file.txt")
 	err = os.WriteFile(homeTestFile, []byte(testContent), 0o644)
 	if err == nil {
 		defer os.Remove(homeTestFile) // Clean up
 
-		tildeFile := "~/crush_test_file.txt"
+		tildeFile := "~/sage_test_file.txt"
 		result = processContextPaths("", []string{tildeFile})
 		expected = "# From:" + homeTestFile + "\n" + testContent
 

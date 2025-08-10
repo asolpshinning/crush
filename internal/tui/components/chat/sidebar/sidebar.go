@@ -9,23 +9,23 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea/v2"
 	"github.com/charmbracelet/catwalk/pkg/catwalk"
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/csync"
-	"github.com/charmbracelet/crush/internal/diff"
-	"github.com/charmbracelet/crush/internal/history"
-	"github.com/charmbracelet/crush/internal/lsp"
-	"github.com/charmbracelet/crush/internal/pubsub"
-	"github.com/charmbracelet/crush/internal/session"
-	"github.com/charmbracelet/crush/internal/tui/components/chat"
-	"github.com/charmbracelet/crush/internal/tui/components/core"
-	"github.com/charmbracelet/crush/internal/tui/components/core/layout"
-	"github.com/charmbracelet/crush/internal/tui/components/files"
-	"github.com/charmbracelet/crush/internal/tui/components/logo"
-	lspcomponent "github.com/charmbracelet/crush/internal/tui/components/lsp"
-	"github.com/charmbracelet/crush/internal/tui/components/mcp"
-	"github.com/charmbracelet/crush/internal/tui/styles"
-	"github.com/charmbracelet/crush/internal/tui/util"
-	"github.com/charmbracelet/crush/internal/version"
+	"sage/internal/config"
+	"sage/internal/csync"
+	"sage/internal/diff"
+	"sage/internal/history"
+	"sage/internal/lsp"
+	"sage/internal/pubsub"
+	"sage/internal/session"
+	"sage/internal/tui/components/chat"
+	"sage/internal/tui/components/core"
+	"sage/internal/tui/components/core/layout"
+	"sage/internal/tui/components/files"
+	"sage/internal/tui/components/logo"
+	lspcomponent "sage/internal/tui/components/lsp"
+	"sage/internal/tui/components/mcp"
+	"sage/internal/tui/styles"
+	"sage/internal/tui/util"
+	"sage/internal/version"
 	"github.com/charmbracelet/lipgloss/v2"
 	"golang.org/x/text/cases"
 	"golang.org/x/text/language"
@@ -280,7 +280,7 @@ func (m *sidebarCmp) logoBlock() string {
 		FieldColor:   t.Primary,
 		TitleColorA:  t.Secondary,
 		TitleColorB:  t.Primary,
-		CharmColor:   t.Secondary,
+		SundayColor:   t.Secondary,
 		VersionColor: t.Primary,
 		Width:        m.width - 2,
 	})

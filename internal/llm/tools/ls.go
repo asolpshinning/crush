@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/charmbracelet/crush/internal/fsext"
-	"github.com/charmbracelet/crush/internal/permission"
+	"sage/internal/fsext"
+	"sage/internal/permission"
 )
 
 type LSParams struct {

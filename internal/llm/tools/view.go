@@ -11,8 +11,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/charmbracelet/crush/internal/lsp"
-	"github.com/charmbracelet/crush/internal/permission"
+	"sage/internal/lsp"
+	"sage/internal/permission"
 )
 
 type ViewParams struct {

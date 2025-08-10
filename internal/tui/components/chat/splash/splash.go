@@ -10,19 +10,19 @@ import (
 	"github.com/charmbracelet/bubbles/v2/spinner"
 	tea "github.com/charmbracelet/bubbletea/v2"
 	"github.com/charmbracelet/catwalk/pkg/catwalk"
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/llm/prompt"
-	"github.com/charmbracelet/crush/internal/tui/components/chat"
-	"github.com/charmbracelet/crush/internal/tui/components/core"
-	"github.com/charmbracelet/crush/internal/tui/components/core/layout"
-	"github.com/charmbracelet/crush/internal/tui/components/dialogs/models"
-	"github.com/charmbracelet/crush/internal/tui/components/logo"
-	lspcomponent "github.com/charmbracelet/crush/internal/tui/components/lsp"
-	"github.com/charmbracelet/crush/internal/tui/components/mcp"
-	"github.com/charmbracelet/crush/internal/tui/exp/list"
-	"github.com/charmbracelet/crush/internal/tui/styles"
-	"github.com/charmbracelet/crush/internal/tui/util"
-	"github.com/charmbracelet/crush/internal/version"
+	"sage/internal/config"
+	"sage/internal/llm/prompt"
+	"sage/internal/tui/components/chat"
+	"sage/internal/tui/components/core"
+	"sage/internal/tui/components/core/layout"
+	"sage/internal/tui/components/dialogs/models"
+	"sage/internal/tui/components/logo"
+	lspcomponent "sage/internal/tui/components/lsp"
+	"sage/internal/tui/components/mcp"
+	"sage/internal/tui/exp/list"
+	"sage/internal/tui/styles"
+	"sage/internal/tui/util"
+	"sage/internal/version"
 	"github.com/charmbracelet/lipgloss/v2"
 )
 
@@ -460,7 +460,7 @@ func (s *splashCmp) View() string {
 			titleStyle.Render("Would you like to initialize this project?"),
 			"",
 			bodyStyle.Render("When I initialize your codebase I examine the project and put the"),
-			bodyStyle.Render("result into a CRUSH.md file which serves as general context."),
+			bodyStyle.Render("result into a SAGE.md file which serves as general context."),
 			"",
 			bodyStyle.Render("You can also initialize anytime via ")+shortcutStyle.Render("ctrl+p")+bodyStyle.Render("."),
 			"",
@@ -573,7 +573,7 @@ func (s *splashCmp) logoBlock() string {
 			FieldColor:   t.Primary,
 			TitleColorA:  t.Secondary,
 			TitleColorB:  t.Primary,
-			CharmColor:   t.Secondary,
+			SundayColor:   t.Secondary,
 			VersionColor: t.Primary,
 			Width:        s.width - logoStyle.GetHorizontalFrameSize(),
 		}),

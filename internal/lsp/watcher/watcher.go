@@ -11,11 +11,11 @@ import (
 	"time"
 
 	"github.com/bmatcuk/doublestar/v4"
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/csync"
+	"sage/internal/config"
+	"sage/internal/csync"
 
-	"github.com/charmbracelet/crush/internal/lsp"
-	"github.com/charmbracelet/crush/internal/lsp/protocol"
+	"sage/internal/lsp"
+	"sage/internal/lsp/protocol"
 	"github.com/fsnotify/fsnotify"
 )
 

@@ -5,14 +5,14 @@ import (
 	"strings"
 
 	tea "github.com/charmbracelet/bubbletea/v2"
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/fsext"
-	"github.com/charmbracelet/crush/internal/lsp"
-	"github.com/charmbracelet/crush/internal/lsp/protocol"
-	"github.com/charmbracelet/crush/internal/pubsub"
-	"github.com/charmbracelet/crush/internal/session"
-	"github.com/charmbracelet/crush/internal/tui/styles"
-	"github.com/charmbracelet/crush/internal/tui/util"
+	"sage/internal/config"
+	"sage/internal/fsext"
+	"sage/internal/lsp"
+	"sage/internal/lsp/protocol"
+	"sage/internal/pubsub"
+	"sage/internal/session"
+	"sage/internal/tui/styles"
+	"sage/internal/tui/util"
 	"github.com/charmbracelet/lipgloss/v2"
 )
 
@@ -62,9 +62,9 @@ func (p *header) View() string {
 	t := styles.CurrentTheme()
 	details := p.details()
 	parts := []string{
-		t.S().Base.Foreground(t.Secondary).Render("Charm™"),
+		t.S().Base.Foreground(t.Secondary).Render("Sunday™"),
 		" ",
-		styles.ApplyBoldForegroundGrad("CRUSH", t.Secondary, t.Primary),
+		styles.ApplyBoldForegroundGrad("SAGE", t.Secondary, t.Primary),
 		" ",
 	}
 

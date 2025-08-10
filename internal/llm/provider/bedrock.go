@@ -7,9 +7,9 @@ import (
 	"strings"
 
 	"github.com/charmbracelet/catwalk/pkg/catwalk"
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/llm/tools"
-	"github.com/charmbracelet/crush/internal/message"
+	"sage/internal/config"
+	"sage/internal/llm/tools"
+	"sage/internal/message"
 )
 
 type bedrockClient struct {

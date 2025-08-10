@@ -11,10 +11,10 @@ import (
 	"time"
 
 	"github.com/charmbracelet/catwalk/pkg/catwalk"
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/llm/tools"
-	"github.com/charmbracelet/crush/internal/log"
-	"github.com/charmbracelet/crush/internal/message"
+	"sage/internal/config"
+	"sage/internal/llm/tools"
+	"sage/internal/log"
+	"sage/internal/message"
 	"github.com/google/uuid"
 	"google.golang.org/genai"
 )

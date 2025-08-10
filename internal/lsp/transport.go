@@ -9,7 +9,7 @@ import (
 	"log/slog"
 	"strings"
 
-	"github.com/charmbracelet/crush/internal/config"
+	"sage/internal/config"
 )
 
 // WriteMessage writes an LSP message to the given writer

@@ -8,30 +8,30 @@ import (
 	"github.com/charmbracelet/bubbles/v2/key"
 	"github.com/charmbracelet/bubbles/v2/spinner"
 	tea "github.com/charmbracelet/bubbletea/v2"
-	"github.com/charmbracelet/crush/internal/app"
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/history"
-	"github.com/charmbracelet/crush/internal/message"
-	"github.com/charmbracelet/crush/internal/permission"
-	"github.com/charmbracelet/crush/internal/pubsub"
-	"github.com/charmbracelet/crush/internal/session"
-	"github.com/charmbracelet/crush/internal/tui/components/anim"
-	"github.com/charmbracelet/crush/internal/tui/components/chat"
-	"github.com/charmbracelet/crush/internal/tui/components/chat/editor"
-	"github.com/charmbracelet/crush/internal/tui/components/chat/header"
-	"github.com/charmbracelet/crush/internal/tui/components/chat/messages"
-	"github.com/charmbracelet/crush/internal/tui/components/chat/sidebar"
-	"github.com/charmbracelet/crush/internal/tui/components/chat/splash"
-	"github.com/charmbracelet/crush/internal/tui/components/completions"
-	"github.com/charmbracelet/crush/internal/tui/components/core"
-	"github.com/charmbracelet/crush/internal/tui/components/core/layout"
-	"github.com/charmbracelet/crush/internal/tui/components/dialogs/commands"
-	"github.com/charmbracelet/crush/internal/tui/components/dialogs/filepicker"
-	"github.com/charmbracelet/crush/internal/tui/components/dialogs/models"
-	"github.com/charmbracelet/crush/internal/tui/page"
-	"github.com/charmbracelet/crush/internal/tui/styles"
-	"github.com/charmbracelet/crush/internal/tui/util"
-	"github.com/charmbracelet/crush/internal/version"
+	"sage/internal/app"
+	"sage/internal/config"
+	"sage/internal/history"
+	"sage/internal/message"
+	"sage/internal/permission"
+	"sage/internal/pubsub"
+	"sage/internal/session"
+	"sage/internal/tui/components/anim"
+	"sage/internal/tui/components/chat"
+	"sage/internal/tui/components/chat/editor"
+	"sage/internal/tui/components/chat/header"
+	"sage/internal/tui/components/chat/messages"
+	"sage/internal/tui/components/chat/sidebar"
+	"sage/internal/tui/components/chat/splash"
+	"sage/internal/tui/components/completions"
+	"sage/internal/tui/components/core"
+	"sage/internal/tui/components/core/layout"
+	"sage/internal/tui/components/dialogs/commands"
+	"sage/internal/tui/components/dialogs/filepicker"
+	"sage/internal/tui/components/dialogs/models"
+	"sage/internal/tui/page"
+	"sage/internal/tui/styles"
+	"sage/internal/tui/util"
+	"sage/internal/version"
 	"github.com/charmbracelet/lipgloss/v2"
 )
 
@@ -140,7 +140,7 @@ func (p *chatPage) Init() tea.Cmd {
 		p.isOnboarding = true
 		p.splashFullScreen = true
 	} else if b, _ := config.ProjectNeedsInitialization(); b {
-		// Project needs CRUSH.md initialization
+		// Project needs SAGE.md initialization
 		p.splash.SetProjectInit(true)
 		p.isProjectInit = true
 		p.splashFullScreen = true

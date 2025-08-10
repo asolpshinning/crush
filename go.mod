@@ -1,4 +1,4 @@
-module github.com/charmbracelet/crush
+module sage
 
 go 1.24.3
 

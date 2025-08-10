@@ -11,19 +11,19 @@ import (
 	"time"
 
 	tea "github.com/charmbracelet/bubbletea/v2"
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/csync"
-	"github.com/charmbracelet/crush/internal/db"
-	"github.com/charmbracelet/crush/internal/format"
-	"github.com/charmbracelet/crush/internal/history"
-	"github.com/charmbracelet/crush/internal/llm/agent"
-	"github.com/charmbracelet/crush/internal/log"
-	"github.com/charmbracelet/crush/internal/pubsub"
+	"sage/internal/config"
+	"sage/internal/csync"
+	"sage/internal/db"
+	"sage/internal/format"
+	"sage/internal/history"
+	"sage/internal/llm/agent"
+	"sage/internal/log"
+	"sage/internal/pubsub"
 
-	"github.com/charmbracelet/crush/internal/lsp"
-	"github.com/charmbracelet/crush/internal/message"
-	"github.com/charmbracelet/crush/internal/permission"
-	"github.com/charmbracelet/crush/internal/session"
+	"sage/internal/lsp"
+	"sage/internal/message"
+	"sage/internal/permission"
+	"sage/internal/session"
 )
 
 type App struct {

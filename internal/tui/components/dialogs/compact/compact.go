@@ -7,11 +7,11 @@ import (
 	tea "github.com/charmbracelet/bubbletea/v2"
 	"github.com/charmbracelet/lipgloss/v2"
 
-	"github.com/charmbracelet/crush/internal/llm/agent"
-	"github.com/charmbracelet/crush/internal/tui/components/core"
-	"github.com/charmbracelet/crush/internal/tui/components/dialogs"
-	"github.com/charmbracelet/crush/internal/tui/styles"
-	"github.com/charmbracelet/crush/internal/tui/util"
+	"sage/internal/llm/agent"
+	"sage/internal/tui/components/core"
+	"sage/internal/tui/components/dialogs"
+	"sage/internal/tui/styles"
+	"sage/internal/tui/util"
 )
 
 const CompactDialogID dialogs.DialogID = "compact"

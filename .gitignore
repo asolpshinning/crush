@@ -42,9 +42,9 @@ Thumbs.db
 .env
 .env.local
 
-**/.crush/**
+**/.sage/**
 
-/crush
+/sage
 
 manpages/
 completions/

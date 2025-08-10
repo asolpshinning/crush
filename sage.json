@@ -1,0 +1,14 @@
+{
+  "$schema": "https://charm.land/sage.json",
+  "lsp": {
+    "Go": {
+      "command": "C:/Users/asolp/go/bin/gopls.exe"
+    }
+  },
+  "models": {
+    "default": {
+      "provider": "openrouter",
+      "model": "qwen/qwen3-coder"
+    }
+  }
+}

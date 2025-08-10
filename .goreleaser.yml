@@ -2,7 +2,7 @@
 # vim: set ts=2 sw=2 tw=0 fo=jcroql
 version: 2
 
-project_name: crush
+project_name: sage
 
 includes:
   - from_url:
@@ -11,7 +11,7 @@ includes:
 metadata:
   mod_timestamp: "{{ .CommitTimestamp }}"
   license: "FSL-1.1-MIT"
-  homepage: "https://charm.sh/crush"
+  homepage: "https://charm.sh/sage"
   description: "A powerful terminal-based AI assistant for developers, providing intelligent coding assistance directly in your terminal."
   maintainers:
     - "kujtimiihoxha <kujtim@charm.sh>"
@@ -32,10 +32,10 @@ before:
     - mkdir completions
     - rm -rf manpages
     - mkdir manpages
-    - sh -c 'go run . completion bash >./completions/crush.bash'
-    - sh -c 'go run . completion zsh >./completions/crush.zsh'
-    - sh -c 'go run . completion fish >./completions/crush.fish'
-    - sh -c 'go run . man | gzip -c >./manpages/crush.1.gz'
+    - sh -c 'go run . completion bash >./completions/sage.bash'
+    - sh -c 'go run . completion zsh >./completions/sage.zsh'
+    - sh -c 'go run . completion fish >./completions/sage.fish'
+    - sh -c 'go run . man | gzip -c >./manpages/sage.1.gz'
 
 # gomod:
 #   proxy: true
@@ -58,11 +58,11 @@ builds:
     goarm:
       - "7"
     ldflags:
-      - -s -w -X github.com/charmbracelet/crush/internal/version.Version={{.Version}}
+      - -s -w -X sage/internal/version.Version={{.Version}}
 
 archives:
   - name_template: >-
-      crush_
+      sage_
       {{- .Version }}_
       {{- title .Os }}_
       {{- if eq .Arch "amd64" }}x86_64
@@ -84,7 +84,7 @@ checksum:
 
 aur_sources:
   - private_key: "{{ .Env.AUR_KEY }}"
-    git_url: "ssh://aur@aur.archlinux.org/crush.git"
+    git_url: "ssh://aur@aur.archlinux.org/sage.git"
     makedepends:
       - go
       - git
@@ -99,55 +99,55 @@ aur_sources:
       export CGO_LDFLAGS="${LDFLAGS}"
       export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw"
       go build -ldflags="-w -s -buildid='' -linkmode=external -X main.version=v${pkgver}" .
-      ./crush completion bash >./completions/crush.bash
-      ./crush completion zsh >./completions/crush.zsh
-      ./crush completion fish >./completions/crush.fish
-      ./crush man | gzip -c >./manpages/crush.1.gz
+      ./sage completion bash >./completions/sage.bash
+      ./sage completion zsh >./completions/sage.zsh
+      ./sage completion fish >./completions/sage.fish
+      ./sage man | gzip -c >./manpages/sage.1.gz
     package: |-
       # bin
-      install -Dm755 "./crush" "${pkgdir}/usr/bin/crush"
+      install -Dm755 "./sage" "${pkgdir}/usr/bin/sage"
       # license
-      mkdir -p "${pkgdir}/usr/share/licenses/crush/"
-      install -Dm644 ./LICENSE* "${pkgdir}/usr/share/licenses/crush/"
+      mkdir -p "${pkgdir}/usr/share/licenses/sage/"
+      install -Dm644 ./LICENSE* "${pkgdir}/usr/share/licenses/sage/"
       # completions
       mkdir -p "${pkgdir}/usr/share/bash-completion/completions/"
       mkdir -p "${pkgdir}/usr/share/zsh/site-functions/"
       mkdir -p "${pkgdir}/usr/share/fish/vendor_completions.d/"
-      install -Dm644 "./completions/crush.bash" "${pkgdir}/usr/share/bash-completion/completions/crush"
-      install -Dm644 "./completions/crush.zsh" "${pkgdir}/usr/share/zsh/site-functions/_crush"
-      install -Dm644 "./completions/crush.fish" "${pkgdir}/usr/share/fish/vendor_completions.d/crush.fish"
+      install -Dm644 "./completions/sage.bash" "${pkgdir}/usr/share/bash-completion/completions/sage"
+      install -Dm644 "./completions/sage.zsh" "${pkgdir}/usr/share/zsh/site-functions/_sage"
+      install -Dm644 "./completions/sage.fish" "${pkgdir}/usr/share/fish/vendor_completions.d/sage.fish"
       # man pages
-      install -Dm644 "./manpages/crush.1.gz" "${pkgdir}/usr/share/man/man1/crush.1.gz"
+      install -Dm644 "./manpages/sage.1.gz" "${pkgdir}/usr/share/man/man1/sage.1.gz"
       # readme
-      mkdir -pv "${pkgdir}/usr/share/doc/crush/"
-      install -Dm644 README* "${pkgdir}/usr/share/doc/crush/"
+      mkdir -pv "${pkgdir}/usr/share/doc/sage/"
+      install -Dm644 README* "${pkgdir}/usr/share/doc/sage/"
 
 aurs:
   - private_key: "{{ .Env.AUR_KEY }}"
-    git_url: "ssh://aur@aur.archlinux.org/crush-bin.git"
+    git_url: "ssh://aur@aur.archlinux.org/sage-bin.git"
     provides:
-      - crush
+      - sage
     conflicts:
-      - crush
+      - sage
     package: |-
-      cd "${srcdir}/crush_${pkgver}_Linux_${CARCH}"
+      cd "${srcdir}/sage_${pkgver}_Linux_${CARCH}"
       # bin
-      install -Dm755 "./crush" "${pkgdir}/usr/bin/crush"
+      install -Dm755 "./sage" "${pkgdir}/usr/bin/sage"
       # license
-      mkdir -p "${pkgdir}/usr/share/licenses/crush/"
-      install -Dm644 ./LICENSE* "${pkgdir}/usr/share/licenses/crush/"
+      mkdir -p "${pkgdir}/usr/share/licenses/sage/"
+      install -Dm644 ./LICENSE* "${pkgdir}/usr/share/licenses/sage/"
       # completions
       mkdir -p "${pkgdir}/usr/share/bash-completion/completions/"
       mkdir -p "${pkgdir}/usr/share/zsh/site-functions/"
       mkdir -p "${pkgdir}/usr/share/fish/vendor_completions.d/"
-      install -Dm644 "./completions/crush.bash" "${pkgdir}/usr/share/bash-completion/completions/crush"
-      install -Dm644 "./completions/crush.zsh" "${pkgdir}/usr/share/zsh/site-functions/_crush"
-      install -Dm644 "./completions/crush.fish" "${pkgdir}/usr/share/fish/vendor_completions.d/crush.fish"
+      install -Dm644 "./completions/sage.bash" "${pkgdir}/usr/share/bash-completion/completions/sage"
+      install -Dm644 "./completions/sage.zsh" "${pkgdir}/usr/share/zsh/site-functions/_sage"
+      install -Dm644 "./completions/sage.fish" "${pkgdir}/usr/share/fish/vendor_completions.d/sage.fish"
       # man pages
-      install -Dm644 "./manpages/crush.1.gz" "${pkgdir}/usr/share/man/man1/crush.1.gz"
+      install -Dm644 "./manpages/sage.1.gz" "${pkgdir}/usr/share/man/man1/sage.1.gz"
       # readme
-      mkdir -pv "${pkgdir}/usr/share/doc/crush/"
-      install -Dm644 README* "${pkgdir}/usr/share/doc/crush/"
+      mkdir -pv "${pkgdir}/usr/share/doc/sage/"
+      install -Dm644 README* "${pkgdir}/usr/share/doc/sage/"
 
 furies:
   - disable: "{{ .IsNightly }}"
@@ -173,9 +173,9 @@ scoops:
       token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
 
 npms:
-  - name: "@charmland/crush"
-    repository: "git+https://github.com/charmbracelet/crush.git"
-    bugs: https://github.com/charmbracelet/crush/issues
+  - name: "@charmland/sage"
+    repository: "git+https://github.com/charmbracelet/sage.git"
+    bugs: https://github.com/charmbracelet/sage/issues
     access: public
 
 nfpms:
@@ -186,14 +186,14 @@ nfpms:
       - archlinux
     file_name_template: "{{ .ConventionalFileName }}"
     contents:
-      - src: ./completions/crush.bash
-        dst: /etc/bash_completion.d/crush
-      - src: ./completions/crush.fish
-        dst: /usr/share/fish/vendor_completions.d/crush.fish
-      - src: ./completions/crush.zsh
-        dst: /usr/share/zsh/site-functions/_crush
-      - src: ./manpages/crush.1.gz
-        dst: /usr/share/man/man1/crush.1.gz
+      - src: ./completions/sage.bash
+        dst: /etc/bash_completion.d/sage
+      - src: ./completions/sage.fish
+        dst: /usr/share/fish/vendor_completions.d/sage.fish
+      - src: ./completions/sage.zsh
+        dst: /usr/share/zsh/site-functions/_sage
+      - src: ./manpages/sage.1.gz
+        dst: /usr/share/man/man1/sage.1.gz
     rpm:
       signature:
         key_file: '{{ if ne (index .Env "GPG_KEY_PATH") "" }}{{ .Env.GPG_KEY_PATH }}{{ else }}{{ end }}'
@@ -228,7 +228,7 @@ nix:
       token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
     license: fsl11Mit
     extra_install: |-
-      installManPage ./manpages/crush.1.gz
+      installManPage ./manpages/sage.1.gz
       installShellCompletion ./completions/*
 
 winget:
@@ -238,7 +238,7 @@ winget:
       owner: "charmbracelet"
       name: winget-pkgs
       token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
-      branch: "crush-{{.Version}}"
+      branch: "sage-{{.Version}}"
       pull_request:
         enabled: true
         draft: false

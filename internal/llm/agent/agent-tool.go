@@ -5,9 +5,9 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/charmbracelet/crush/internal/llm/tools"
-	"github.com/charmbracelet/crush/internal/message"
-	"github.com/charmbracelet/crush/internal/session"
+	"sage/internal/llm/tools"
+	"sage/internal/message"
+	"sage/internal/session"
 )
 
 type agentTool struct {

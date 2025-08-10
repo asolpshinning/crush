@@ -10,12 +10,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/csync"
-	"github.com/charmbracelet/crush/internal/llm/tools"
-	"github.com/charmbracelet/crush/internal/permission"
-	"github.com/charmbracelet/crush/internal/pubsub"
-	"github.com/charmbracelet/crush/internal/version"
+	"sage/internal/config"
+	"sage/internal/csync"
+	"sage/internal/llm/tools"
+	"sage/internal/permission"
+	"sage/internal/pubsub"
+	"sage/internal/version"
 	"github.com/mark3labs/mcp-go/client"
 	"github.com/mark3labs/mcp-go/client/transport"
 	"github.com/mark3labs/mcp-go/mcp"
@@ -235,7 +235,7 @@ var mcpInitRequest = mcp.InitializeRequest{
 	Params: mcp.InitializeParams{
 		ProtocolVersion: mcp.LATEST_PROTOCOL_VERSION,
 		ClientInfo: mcp.Implementation{
-			Name:    "Crush",
+			Name:    "Sage",
 			Version: version.Version,
 		},
 	},

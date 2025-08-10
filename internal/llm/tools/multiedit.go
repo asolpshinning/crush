@@ -10,11 +10,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/diff"
-	"github.com/charmbracelet/crush/internal/fsext"
-	"github.com/charmbracelet/crush/internal/history"
-	"github.com/charmbracelet/crush/internal/lsp"
-	"github.com/charmbracelet/crush/internal/permission"
+	"sage/internal/diff"
+	"sage/internal/fsext"
+	"sage/internal/history"
+	"sage/internal/lsp"
+	"sage/internal/permission"
 )
 
 type MultiEditOperation struct {

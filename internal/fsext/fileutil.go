@@ -27,7 +27,7 @@ func SkipHidden(path string) bool {
 	}
 
 	commonIgnoredDirs := map[string]bool{
-		".crush":           true,
+		".sage":            true,
 		"node_modules":     true,
 		"vendor":           true,
 		"dist":             true,
@@ -59,7 +59,7 @@ func SkipHidden(path string) bool {
 // FastGlobWalker provides gitignore-aware file walking with fastwalk
 type FastGlobWalker struct {
 	gitignore   *ignore.GitIgnore
-	crushignore *ignore.GitIgnore
+	sageignore  *ignore.GitIgnore
 	rootPath    string
 }
 
@@ -76,18 +76,18 @@ func NewFastGlobWalker(searchPath string) *FastGlobWalker {
 		}
 	}
 
-	// Load crushignore if it exists
-	crushignorePath := filepath.Join(searchPath, ".crushignore")
-	if _, err := os.Stat(crushignorePath); err == nil {
-		if ci, err := ignore.CompileIgnoreFile(crushignorePath); err == nil {
-			walker.crushignore = ci
+	// Load sageignore if it exists
+	sageignorePath := filepath.Join(searchPath, ".sageignore")
+	if _, err := os.Stat(sageignorePath); err == nil {
+		if ci, err := ignore.CompileIgnoreFile(sageignorePath); err == nil {
+			walker.sageignore = ci
 		}
 	}
 
 	return walker
 }
 
-// ShouldSkip checks if a path should be skipped based on gitignore, crushignore, and hidden file rules
+// ShouldSkip checks if a path should be skipped based on gitignore, sageignore, and hidden file rules
 func (w *FastGlobWalker) ShouldSkip(path string) bool {
 	if SkipHidden(path) {
 		return true
@@ -104,8 +104,8 @@ func (w *FastGlobWalker) ShouldSkip(path string) bool {
 		}
 	}
 
-	if w.crushignore != nil {
-		if w.crushignore.MatchesPath(relPath) {
+	if w.sageignore != nil {
+		if w.sageignore.MatchesPath(relPath) {
 			return true
 		}
 	}

@@ -6,9 +6,9 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/csync"
-	"github.com/charmbracelet/crush/internal/env"
+	"sage/internal/config"
+	"sage/internal/csync"
+	"sage/internal/env"
 )
 
 type PromptID string

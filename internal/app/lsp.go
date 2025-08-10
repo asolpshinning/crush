@@ -5,9 +5,9 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/log"
-	"github.com/charmbracelet/crush/internal/lsp"
-	"github.com/charmbracelet/crush/internal/lsp/watcher"
+	"sage/internal/log"
+	"sage/internal/lsp"
+	"sage/internal/lsp/watcher"
 )
 
 // initLSPClients initializes LSP clients.

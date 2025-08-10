@@ -6,12 +6,12 @@ import (
 
 	"github.com/charmbracelet/lipgloss/v2"
 
-	"github.com/charmbracelet/crush/internal/app"
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/lsp"
-	"github.com/charmbracelet/crush/internal/lsp/protocol"
-	"github.com/charmbracelet/crush/internal/tui/components/core"
-	"github.com/charmbracelet/crush/internal/tui/styles"
+	"sage/internal/app"
+	"sage/internal/config"
+	"sage/internal/lsp"
+	"sage/internal/lsp/protocol"
+	"sage/internal/tui/components/core"
+	"sage/internal/tui/styles"
 )
 
 // RenderOptions contains options for rendering LSP lists.

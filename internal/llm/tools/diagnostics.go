@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/lsp"
-	"github.com/charmbracelet/crush/internal/lsp/protocol"
+	"sage/internal/lsp"
+	"sage/internal/lsp/protocol"
 )
 
 type DiagnosticsParams struct {

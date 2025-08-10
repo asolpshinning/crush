@@ -9,11 +9,11 @@ import (
 	"github.com/charmbracelet/lipgloss/v2"
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/fsext"
-	"github.com/charmbracelet/crush/internal/history"
-	"github.com/charmbracelet/crush/internal/tui/components/core"
-	"github.com/charmbracelet/crush/internal/tui/styles"
+	"sage/internal/config"
+	"sage/internal/fsext"
+	"sage/internal/history"
+	"sage/internal/tui/components/core"
+	"sage/internal/tui/styles"
 )
 
 // FileHistory represents a file history with initial and latest versions.

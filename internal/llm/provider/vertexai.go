@@ -5,8 +5,8 @@ import (
 	"log/slog"
 	"strings"
 
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/log"
+	"sage/internal/config"
+	"sage/internal/log"
 	"google.golang.org/genai"
 )
 
